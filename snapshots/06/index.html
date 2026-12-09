@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number Badlo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, calm and trustworthy, plain words
+   IDEA a precision instrument: a gauge that reads how much of your life has moved from the old SIM to the new one
+   PICTURE the live scale: one segment per service, filled as you tick, orange pointer at the current position
+   COLOUR aluminium ground, black ink, white panels, one orange pointer; night graphite
+   TYPE Geist 600 for the readout and titles, Geist 400 for text
+   LAYOUT title and readout across the top, scale full width beneath, then tabs and one calm column of controls; phone stacks the same order */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#ececed);--soft:light-dark(#5b5f66,#a3a7ad);--panel:light-dark(#ffffff,#1d1f22);--line:light-dark(#cfd2d6,#33363b);--track:light-dark(#d6d9dd,#2a2d31);--or:#ff4f00;--ok:light-dark(#16794a,#46c38a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Geist",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:880px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px) 48px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0}
+.sub{color:var(--soft);margin:6px 0 0;max-width:60ch}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px}
+.read{text-align:right}
+.read b{display:block;font-size:clamp(44px,9vw,72px);line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.read span{color:var(--soft);font-size:15px}
+.gauge{margin:22px 0 6px}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-bottom:8px}
+.ends strong{color:var(--ink);font-weight:500}
+.scale{position:relative;display:flex;gap:3px;height:34px}
+.seg{flex:1;background:var(--track);border-radius:3px;transition:background .25s}
+.seg.on{background:var(--ink)}
+.ptr{position:absolute;top:-8px;bottom:-8px;width:4px;margin-left:-2px;background:var(--or);border-radius:2px;transition:left .35s ease}
+.ptr::after{content:"";position:absolute;top:-6px;left:-5px;border:7px solid transparent;border-top-color:var(--or)}
+.next{margin:14px 0 0;font-size:15px}
+.next b{font-weight:600}
+.safe{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:22px 0;font-size:15px}
+.safe svg{flex:none;margin-top:2px}
+.tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.tab{font:inherit;font-weight:500;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab:focus-visible,.btn:focus-visible,.ck:focus-visible,summary:focus-visible,.chip input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,26px)}
+h2{font-size:20px;line-height:1.2;margin:0 0 4px;font-weight:600}
+.hint{color:var(--soft);margin:0 0 14px;font-size:15px}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:600;padding:0;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:15px}
+.chip span::before{content:"";width:16px;height:16px;border:2px solid var(--soft);border-radius:4px;flex:none}
+.chip input:checked+span{border-color:var(--ink);background:var(--panel);box-shadow:inset 0 0 0 1px var(--ink)}
+.chip input:checked+span::before{background:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--panel)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.btn{font:inherit;font-weight:500;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:15px}
+.stage{margin:0 0 22px}
+.stage h3{font-size:15px;font-weight:600;margin:0 0 8px;color:var(--soft)}
+ol.items{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.it{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:8px 12px 8px 8px;background:var(--bg)}
+.it.done{opacity:.62}
+.it.done .nm{text-decoration:line-through}
+.ck{width:44px;height:44px;border-radius:10px;border:2px solid var(--soft);background:var(--panel);cursor:pointer;display:grid;place-items:center;padding:0}
+.ck svg{opacity:0}
+.it.done .ck{background:var(--ink);border-color:var(--ink)}
+.it.done .ck svg{opacity:1}
+details summary{list-style:none;cursor:pointer;padding:6px 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px}
+details summary::-webkit-details-marker{display:none}
+.nm{font-weight:600}
+.tag{font-size:13px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+.tag.u{border-color:var(--or);color:var(--or)}
+.more{margin-left:auto;font-size:13px;color:var(--soft);white-space:nowrap}
+details[open] .more{visibility:hidden}
+.body{padding:2px 0 10px;font-size:15px}
+.body ol{margin:6px 0 10px;padding-left:20px}
+.body li{margin:3px 0}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:0 0 10px}
+.meta dt{color:var(--soft)}
+.meta dd{margin:0}
+.final{border-style:dashed}
+.empty{color:var(--soft)}
+.foot{color:var(--soft);font-size:14px;margin-top:22px}
+.toast{min-height:22px;font-size:14px;color:var(--ok)}
+@media(max-width:600px){.read{text-align:left}.top{align-items:flex-start}.more{display:none}}
+@media(prefers-reduced-motion:reduce){.ptr,.seg{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <div>
+      <h1>Number Badlo</h1>
+      <p class="sub">Move your mobile number everywhere, in a safe order, before the old one goes to someone else.</p>
+    </div>
+    <div class="read" aria-live="polite"><b id="count">0 of 0</b><span id="countLbl">moved to the new number</span></div>
+  </div>
+
+  <div class="gauge" aria-hidden="true">
+    <div class="ends"><strong>Old number</strong><strong>New number</strong></div>
+    <div class="scale" id="scale"></div>
+  </div>
+  <p class="next" id="next"></p>
+
+  <div class="safe">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+    <div>This page never asks for an OTP, password or Aadhaar number. Your ticks stay on this phone only. <b>Keep your old SIM working until everything here is done.</b></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabPick" aria-selected="false">1. What you use</button>
+    <button class="tab" role="tab" id="tabPlan" aria-selected="true">2. Your plan</button>
+  </div>
+
+  <section class="panel" id="viewPick">
+    <h2>Tick everything linked to your old number</h2>
+    <p class="hint">The common ones are already ticked. Untick what you don't use.</p>
+    <div id="groups"></div>
+    <div class="row">
+      <button class="btn main" id="goPlan">Show my plan</button>
+      <button class="btn sm" id="all">Tick all</button>
+      <button class="btn sm" id="none">Clear</button>
+    </div>
+  </section>
+
+  <section class="panel" id="viewPlan">
+    <h2>Your plan, in order</h2>
+    <p class="hint">Tap a service for the steps. Tap the box when it's updated.</p>
+    <div id="plan"></div>
+    <div class="row">
+      <button class="btn sm" id="copy">Copy my checklist</button>
+      <button class="btn sm" id="reset">Start over</button>
+      <span class="toast" id="toast" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <p class="foot">Steps and fees can change, so always follow the official site. Times and fees are approximate, last checked December 2026. Number Badlo is an independent helper, not a government service.</p>
+</main>
+
+<script>
+{
+const G={gov:'Government IDs',money:'Money',apps:'Accounts and chats',life:'Home and travel'};
+const ST={1:'Do these first',2:'Then: email and chats',3:'Then: government records',4:'Then: money and insurance',5:'Then: everyday apps',6:'Then: home and travel'};
+const R={u:'Urgent',i:'Important',l:'Low risk'};
+const S=[
+{id:'aadhaar',n:'Aadhaar',g:'gov',st:1,r:'u',d:1,how:'Aadhaar app, or an Aadhaar centre',t:'About 15 days to update',need:'Face scan in the app, or a centre visit. Fee about ₹75.',steps:['Open the official Aadhaar app.','Choose to update your mobile number and enter the new one.','Verify with OTP and face authentication, then pay the fee.','Many services read your Aadhaar details, so do this first.'],url:'https://uidai.gov.in/'},
+{id:'bank',n:'Bank accounts',g:'money',st:1,r:'u',d:1,how:'Net banking, ATM or branch',t:'Same day to a few days',need:'Old SIM still working for the OTP. ID proof if you visit.',steps:['Look in net banking or the bank app under profile or contact details.','If it is not there, visit the branch with ID and fill the mobile update form.','Repeat for every bank account you have.']},
+{id:'upi',n:'UPI apps (GPay, PhonePe, Paytm)',g:'money',st:1,r:'u',d:1,how:'In each app',t:'About 10 minutes',need:'Bank already updated. New SIM inside the phone you pay from.',steps:['Check that your bank already shows the new number.','Put the new SIM in the phone you use for UPI.','Open each UPI app and re-register or change the number in settings.','Set your UPI PIN again if asked.']},
+{id:'google',n:'Google and Gmail',g:'apps',st:2,r:'u',d:1,how:'Online',t:'5 minutes',need:'Your Google password.',steps:['Open Google Account, then Personal info, then Phone.','Replace the old number.','Also check Security for 2-Step Verification and the recovery phone.'],url:'https://myaccount.google.com/'},
+{id:'apple',n:'Apple Account',g:'apps',st:2,r:'u',d:0,how:'Online or on iPhone settings',t:'5 minutes',need:'Your Apple Account password.',steps:['Open Settings, tap your name, then Sign-In and Security.','Add the new trusted phone number and remove the old one.'],url:'https://appleid.apple.com/'},
+{id:'whatsapp',n:'WhatsApp',g:'apps',st:2,r:'i',d:1,how:'In the app',t:'5 minutes',need:'New SIM that can receive an SMS or call.',steps:['Open Settings, then Account, then Change number.','Enter the old and new numbers.','Choose whether to tell your contacts.']},
+{id:'pan',n:'PAN and Income Tax portal',g:'gov',st:3,r:'i',d:1,how:'Online',t:'About 15 minutes',need:'Login for the income tax e-filing portal.',steps:['Log in to the income tax e-filing portal.','Open your profile and update the contact mobile.','For the PAN record itself, use the PAN correction service of Protean (NSDL) or UTIITSL.'],url:'https://www.incometax.gov.in/'},
+{id:'epfo',n:'EPFO / PF (UAN)',g:'gov',st:3,r:'i',d:0,how:'Online',t:'5 minutes',need:'UAN and password.',steps:['Log in to the EPF member portal.','Open Manage, then Contact Details, then Change Mobile No.','Enter and verify the new number with OTP.'],url:'https://unifiedportal-mem.epfindia.gov.in/'},
+{id:'digilocker',n:'DigiLocker',g:'gov',st:3,r:'i',d:0,how:'Online',t:'5 minutes',need:'DigiLocker login.',steps:['Log in and open your profile.','Update the mobile number and verify by OTP.'],url:'https://www.digilocker.gov.in/'},
+{id:'dl',n:'Driving licence',g:'gov',st:3,r:'l',d:0,how:'Online (Sarathi)',t:'10 minutes',need:'Licence number and date of birth.',steps:['Open Sarathi and choose your state.','Pick the service to update the mobile number in licence details.','Enter licence number and date of birth, then verify the new number by OTP.'],url:'https://sarathi.parivahan.gov.in/'},
+{id:'rc',n:'Vehicle RC',g:'gov',st:3,r:'l',d:0,how:'Online (Vahan)',t:'10 minutes',need:'Vehicle number and last 5 digits of the chassis number.',steps:['Open Vahan and choose Update Mobile Number.','Enter the vehicle number and last 5 chassis digits.','Enter the new number and verify by OTP.'],url:'https://vahan.parivahan.gov.in/'},
+{id:'passport',n:'Passport',g:'gov',st:3,r:'l',d:0,how:'Online profile',t:'5 minutes',need:'Passport Seva login.',steps:['Log in to Passport Seva and update the mobile in your profile.','The number in your passport file changes at your next application or renewal.'],url:'https://www.passportindia.gov.in/'},
+{id:'voter',n:'Voter ID',g:'gov',st:3,r:'l',d:0,how:'Online',t:'10 minutes',need:'EPIC number from your voter card.',steps:['Open the Voters portal or the Voter Helpline app.','Use the correction form (Form 8) to update the mobile number.'],url:'https://voters.eci.gov.in/'},
+{id:'mf',n:'Mutual funds',g:'money',st:4,r:'i',d:0,how:'Online',t:'10 minutes',need:'PAN and folio login.',steps:['Log in to MF Central or your fund app.','Update the mobile in your folio details.'],url:'https://www.mfcentral.com/'},
+{id:'demat',n:'Demat / stock broker',g:'money',st:4,r:'i',d:0,how:'Broker app',t:'1 to 3 days',need:'Broker login. May need e-sign.',steps:['Open your broker app profile.','Request a mobile number change and complete any e-sign or KYC step.']},
+{id:'insurance',n:'Insurance (life, health, car)',g:'money',st:4,r:'i',d:0,how:'Insurer app, website or call',t:'1 to 5 days',need:'Policy numbers.',steps:['Use each insurer’s app or website, or call customer care.','Update the contact number on every policy.']},
+{id:'insta',n:'Instagram and Facebook',g:'apps',st:5,r:'i',d:1,how:'In the app',t:'5 minutes',need:'Your login.',steps:['Open Accounts Centre, then Personal details, then Contact info.','Add the new number and remove the old one.']},
+{id:'shop',n:'Amazon and Flipkart',g:'apps',st:5,r:'l',d:1,how:'In the app',t:'5 minutes',need:'Your login.',steps:['Open account or profile settings and edit the mobile number.','Verify by OTP on the new number.']},
+{id:'food',n:'Swiggy and Zomato',g:'apps',st:5,r:'l',d:0,how:'In the app',t:'2 minutes',need:'Your login.',steps:['Open your profile and edit the mobile number.','Verify by OTP.']},
+{id:'gas',n:'LPG gas connection',g:'life',st:6,r:'l',d:0,how:'Gas company app or distributor',t:'1 to 3 days',need:'Consumer number from your gas book.',steps:['Use your gas company’s app or ask your distributor.','Update the number used for booking and delivery OTP.']},
+{id:'power',n:'Electricity, broadband and DTH',g:'life',st:6,r:'l',d:0,how:'Provider app or customer care',t:'A few days',need:'Account or consumer numbers.',steps:['Open each provider’s app or call customer care.','Update the registered mobile.']},
+{id:'fastag',n:'FASTag',g:'life',st:6,r:'l',d:0,how:'Issuing bank app',t:'1 to 2 days',need:'Vehicle number.',steps:['Open the app of the bank that issued your FASTag.','Update the linked mobile number.']},
+{id:'irctc',n:'IRCTC',g:'life',st:6,r:'l',d:0,how:'Online',t:'5 minutes',need:'IRCTC login.',steps:['Log in, open My Profile and update the mobile number.','Verify with OTP.'],url:'https://www.irctc.co.in/'}
+];
+}
+</script>
+</body>
+</html>

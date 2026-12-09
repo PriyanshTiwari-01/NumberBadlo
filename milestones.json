@@ -1,0 +1,14 @@
+[
+  {"phase": "Planning", "title": "Requirements and HTML skeleton", "commit": "chore: plan the app and add the HTML skeleton", "lesson": "01-skeleton.md"},
+  {"phase": "Design", "title": "Page structure in semantic HTML", "commit": "feat: lay out every section of the page in HTML", "lesson": "02-structure.md"},
+  {"phase": "Design", "title": "Design tokens, fonts and page layout", "commit": "style: add colour tokens, light/dark theme and base layout", "lesson": "03-design-tokens.md"},
+  {"phase": "Build: UI", "title": "Gauge, safety note, tabs and panels", "commit": "style: style the progress gauge, tabs and panels", "lesson": "04-components.md"},
+  {"phase": "Build: UI", "title": "Chips, buttons, plan list and responsive rules", "commit": "style: style chips, buttons and the plan list, add mobile rules", "lesson": "05-controls.md"},
+  {"phase": "Build: data", "title": "The services data model", "commit": "feat: add the list of services and their steps", "lesson": "06-data.md"},
+  {"phase": "Build: logic", "title": "App state saved in localStorage", "commit": "feat: keep app state and save it in localStorage", "lesson": "07-state.md"},
+  {"phase": "Build: features", "title": "Step 1 view: pick what you use", "commit": "feat: render the service picker and react to ticks", "lesson": "08-picker.md"},
+  {"phase": "Build: features", "title": "Step 2 view: the ordered plan", "commit": "feat: render the plan grouped by stage with tickable items", "lesson": "09-plan.md"},
+  {"phase": "Build: features", "title": "Live progress gauge and next-up line", "commit": "feat: draw the progress gauge and the next-up hint", "lesson": "10-gauge.md"},
+  {"phase": "Build: features", "title": "Tabs, start over and copy checklist", "commit": "feat: wire up tabs, tick all, start over and copy", "lesson": "11-interactions.md"},
+  {"phase": "Deployment", "title": "Search metadata and GitHub Pages deploy", "commit": "ci: deploy to GitHub Pages and add page metadata", "lesson": "12-deploy.md"}
+]

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number Badlo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, calm and trustworthy, plain words
+   IDEA a precision instrument: a gauge that reads how much of your life has moved from the old SIM to the new one
+   PICTURE the live scale: one segment per service, filled as you tick, orange pointer at the current position
+   COLOUR aluminium ground, black ink, white panels, one orange pointer; night graphite
+   TYPE Geist 600 for the readout and titles, Geist 400 for text
+   LAYOUT title and readout across the top, scale full width beneath, then tabs and one calm column of controls; phone stacks the same order */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#ececed);--soft:light-dark(#5b5f66,#a3a7ad);--panel:light-dark(#ffffff,#1d1f22);--line:light-dark(#cfd2d6,#33363b);--track:light-dark(#d6d9dd,#2a2d31);--or:#ff4f00;--ok:light-dark(#16794a,#46c38a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Geist",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:880px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px) 48px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0}
+.sub{color:var(--soft);margin:6px 0 0;max-width:60ch}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px}
+.read{text-align:right}
+.read b{display:block;font-size:clamp(44px,9vw,72px);line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.read span{color:var(--soft);font-size:15px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <div>
+      <h1>Number Badlo</h1>
+      <p class="sub">Move your mobile number everywhere, in a safe order, before the old one goes to someone else.</p>
+    </div>
+    <div class="read" aria-live="polite"><b id="count">0 of 0</b><span id="countLbl">moved to the new number</span></div>
+  </div>
+
+  <div class="gauge" aria-hidden="true">
+    <div class="ends"><strong>Old number</strong><strong>New number</strong></div>
+    <div class="scale" id="scale"></div>
+  </div>
+  <p class="next" id="next"></p>
+
+  <div class="safe">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+    <div>This page never asks for an OTP, password or Aadhaar number. Your ticks stay on this phone only. <b>Keep your old SIM working until everything here is done.</b></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabPick" aria-selected="false">1. What you use</button>
+    <button class="tab" role="tab" id="tabPlan" aria-selected="true">2. Your plan</button>
+  </div>
+
+  <section class="panel" id="viewPick">
+    <h2>Tick everything linked to your old number</h2>
+    <p class="hint">The common ones are already ticked. Untick what you don't use.</p>
+    <div id="groups"></div>
+    <div class="row">
+      <button class="btn main" id="goPlan">Show my plan</button>
+      <button class="btn sm" id="all">Tick all</button>
+      <button class="btn sm" id="none">Clear</button>
+    </div>
+  </section>
+
+  <section class="panel" id="viewPlan">
+    <h2>Your plan, in order</h2>
+    <p class="hint">Tap a service for the steps. Tap the box when it's updated.</p>
+    <div id="plan"></div>
+    <div class="row">
+      <button class="btn sm" id="copy">Copy my checklist</button>
+      <button class="btn sm" id="reset">Start over</button>
+      <span class="toast" id="toast" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <p class="foot">Steps and fees can change, so always follow the official site. Times and fees are approximate, last checked December 2026. Number Badlo is an independent helper, not a government service.</p>
+</main>
+
+</body>
+</html>
