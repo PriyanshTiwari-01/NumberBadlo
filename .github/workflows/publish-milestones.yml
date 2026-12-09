@@ -1,0 +1,48 @@
+name: Publish next milestone
+
+# Every 15 minutes from 09:30 to 22:15 IST. The script decides whether anything is due.
+on:
+  schedule:
+    - cron: "*/15 4-16 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Publish the next milestone right now"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Only show the schedule, change nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write   # commit, tag and push
+  issues: write     # the lesson notification
+  actions: write    # start the Pages deploy, switch this workflow off at the end
+
+concurrency:
+  group: publish-milestones
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          ref: kit
+          path: kit
+      - name: Publish if due
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && 'true' || 'false' }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+        run: |
+          git -C site config user.name  "PriyanshTiwari-01"
+          git -C site config user.email "178263706+PriyanshTiwari-01@users.noreply.github.com"
+          python3 kit/publish.py
