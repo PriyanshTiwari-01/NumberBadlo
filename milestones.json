@@ -1,14 +1,86 @@
 [
-  {"phase": "Planning", "title": "Requirements and HTML skeleton", "commit": "chore: plan the app and add the HTML skeleton", "lesson": "01-skeleton.md"},
-  {"phase": "Design", "title": "Page structure in semantic HTML", "commit": "feat: lay out every section of the page in HTML", "lesson": "02-structure.md"},
-  {"phase": "Design", "title": "Design tokens, fonts and page layout", "commit": "style: add colour tokens, light/dark theme and base layout", "lesson": "03-design-tokens.md"},
-  {"phase": "Build: UI", "title": "Gauge, safety note, tabs and panels", "commit": "style: style the progress gauge, tabs and panels", "lesson": "04-components.md"},
-  {"phase": "Build: UI", "title": "Chips, buttons, plan list and responsive rules", "commit": "style: style chips, buttons and the plan list, add mobile rules", "lesson": "05-controls.md"},
-  {"phase": "Build: data", "title": "The services data model", "commit": "feat: add the list of services and their steps", "lesson": "06-data.md"},
-  {"phase": "Build: logic", "title": "App state saved in localStorage", "commit": "feat: keep app state and save it in localStorage", "lesson": "07-state.md"},
-  {"phase": "Build: features", "title": "Step 1 view: pick what you use", "commit": "feat: render the service picker and react to ticks", "lesson": "08-picker.md"},
-  {"phase": "Build: features", "title": "Step 2 view: the ordered plan", "commit": "feat: render the plan grouped by stage with tickable items", "lesson": "09-plan.md"},
-  {"phase": "Build: features", "title": "Live progress gauge and next-up line", "commit": "feat: draw the progress gauge and the next-up hint", "lesson": "10-gauge.md"},
-  {"phase": "Build: features", "title": "Tabs, start over and copy checklist", "commit": "feat: wire up tabs, tick all, start over and copy", "lesson": "11-interactions.md"},
-  {"phase": "Deployment", "title": "Search metadata and GitHub Pages deploy", "commit": "ci: deploy to GitHub Pages and add page metadata", "lesson": "12-deploy.md"}
+  {
+    "phase": "Planning",
+    "title": "Requirements and HTML skeleton",
+    "commit": "chore: plan the app and add the HTML skeleton",
+    "lesson": "01-skeleton.md",
+    "why": "Writing down what the app must do comes first, so every later step has a goal to check against. Plain HTML comes before styling so the content works even if CSS or JavaScript fail to load."
+  },
+  {
+    "phase": "Design",
+    "title": "Page structure in semantic HTML",
+    "commit": "feat: lay out every section of the page in HTML",
+    "lesson": "02-structure.md",
+    "why": "Putting every box on the page before styling shows the shape of the whole app early. Using meaningful tags (main, section, button) gives keyboard and screen-reader support for free."
+  },
+  {
+    "phase": "Design",
+    "title": "Design tokens, fonts and page layout",
+    "commit": "style: add colour tokens, light/dark theme and base layout",
+    "lesson": "03-design-tokens.md",
+    "why": "Naming colours and sizes once (design tokens) means the whole look can change from one place, and dark mode comes almost for free."
+  },
+  {
+    "phase": "Build: UI",
+    "title": "Gauge, safety note, tabs and panels",
+    "commit": "style: style the progress gauge, tabs and panels",
+    "lesson": "04-components.md",
+    "why": "The gauge is the app's main idea (how far you are from the old number to the new one), so it gets its own careful styling. Tabs and panels split the job into two clear steps."
+  },
+  {
+    "phase": "Build: UI",
+    "title": "Chips, buttons, plan list and responsive rules",
+    "commit": "style: style chips, buttons and the plan list, add mobile rules",
+    "lesson": "05-controls.md",
+    "why": "Styles for things JavaScript will create are written first, so they look right the moment the JS arrives. Phone and reduced-motion rules make the app usable for everyone."
+  },
+  {
+    "phase": "Build: data",
+    "title": "The services data model",
+    "commit": "feat: add the list of services and their steps",
+    "lesson": "06-data.md",
+    "why": "Keeping the data separate from the code means adding or fixing a service is a one-line change, not a rewrite of the logic."
+  },
+  {
+    "phase": "Build: logic",
+    "title": "App state saved in localStorage",
+    "commit": "feat: keep app state and save it in localStorage",
+    "lesson": "07-state.md",
+    "why": "Moving a number takes days, so the app must remember your ticks between visits. Storing them only in the browser keeps the promise that nothing is sent anywhere."
+  },
+  {
+    "phase": "Build: features",
+    "title": "Step 1 view: pick what you use",
+    "commit": "feat: render the service picker and react to ticks",
+    "lesson": "08-picker.md",
+    "why": "The picker turns the data into choices you can tick. One listener on the parent (event delegation) keeps the code short and keeps working when the list is redrawn."
+  },
+  {
+    "phase": "Build: features",
+    "title": "Step 2 view: the ordered plan",
+    "commit": "feat: render the plan grouped by stage with tickable items",
+    "lesson": "09-plan.md",
+    "why": "The ordered plan is the heart of the app: doing Aadhaar and bank first stops you getting locked out of services that send OTPs to the old number."
+  },
+  {
+    "phase": "Build: features",
+    "title": "Live progress gauge and next-up line",
+    "commit": "feat: draw the progress gauge and the next-up hint",
+    "lesson": "10-gauge.md",
+    "why": "Seeing progress keeps people going, and the next-up line tells you exactly what to do next without thinking."
+  },
+  {
+    "phase": "Build: features",
+    "title": "Tabs, start over and copy checklist",
+    "commit": "feat: wire up tabs, tick all, start over and copy",
+    "lesson": "11-interactions.md",
+    "why": "This ties every piece together into a complete product, and gives you a checklist to test it like a real user would."
+  },
+  {
+    "phase": "Deployment",
+    "title": "Search metadata and GitHub Pages deploy",
+    "commit": "ci: deploy to GitHub Pages and add page metadata",
+    "lesson": "12-deploy.md",
+    "why": "Code only helps people once it's online. Automating the deploy means every future change publishes itself with no manual steps."
+  }
 ]
