@@ -17,7 +17,7 @@ on:
 
 permissions:
   contents: write   # commit, tag and push
-  issues: write     # the lesson notification
+  issues: write     # the daily lesson (What / Why / Where / How)
   actions: write    # start the Pages deploy, switch this workflow off at the end
 
 concurrency:
