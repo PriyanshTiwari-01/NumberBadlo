@@ -4,6 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Number Badlo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, calm and trustworthy, plain words
+   IDEA a precision instrument: a gauge that reads how much of your life has moved from the old SIM to the new one
+   PICTURE the live scale: one segment per service, filled as you tick, orange pointer at the current position
+   COLOUR aluminium ground, black ink, white panels, one orange pointer; night graphite
+   TYPE Geist 600 for the readout and titles, Geist 400 for text
+   LAYOUT title and readout across the top, scale full width beneath, then tabs and one calm column of controls; phone stacks the same order */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#ececed);--soft:light-dark(#5b5f66,#a3a7ad);--panel:light-dark(#ffffff,#1d1f22);--line:light-dark(#cfd2d6,#33363b);--track:light-dark(#d6d9dd,#2a2d31);--or:#ff4f00;--ok:light-dark(#16794a,#46c38a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Geist",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:880px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px) 48px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0}
+.sub{color:var(--soft);margin:6px 0 0;max-width:60ch}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px}
+.read{text-align:right}
+.read b{display:block;font-size:clamp(44px,9vw,72px);line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.read span{color:var(--soft);font-size:15px}
+</style>
 </head>
 <body>
 <main class="wrap">
