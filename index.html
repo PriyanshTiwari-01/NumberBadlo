@@ -27,6 +27,25 @@ h1{font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;font-we
 .read{text-align:right}
 .read b{display:block;font-size:clamp(44px,9vw,72px);line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .read span{color:var(--soft);font-size:15px}
+.gauge{margin:22px 0 6px}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-bottom:8px}
+.ends strong{color:var(--ink);font-weight:500}
+.scale{position:relative;display:flex;gap:3px;height:34px}
+.seg{flex:1;background:var(--track);border-radius:3px;transition:background .25s}
+.seg.on{background:var(--ink)}
+.ptr{position:absolute;top:-8px;bottom:-8px;width:4px;margin-left:-2px;background:var(--or);border-radius:2px;transition:left .35s ease}
+.ptr::after{content:"";position:absolute;top:-6px;left:-5px;border:7px solid transparent;border-top-color:var(--or)}
+.next{margin:14px 0 0;font-size:15px}
+.next b{font-weight:600}
+.safe{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:22px 0;font-size:15px}
+.safe svg{flex:none;margin-top:2px}
+.tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.tab{font:inherit;font-weight:500;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab:focus-visible,.btn:focus-visible,.ck:focus-visible,summary:focus-visible,.chip input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,26px)}
+h2{font-size:20px;line-height:1.2;margin:0 0 4px;font-weight:600}
+.hint{color:var(--soft);margin:0 0 14px;font-size:15px}
 </style>
 </head>
 <body>
