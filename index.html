@@ -141,5 +141,37 @@ details[open] .more{visibility:hidden}
   <p class="foot">Steps and fees can change, so always follow the official site. Times and fees are approximate, last checked December 2026. Number Badlo is an independent helper, not a government service.</p>
 </main>
 
+<script>
+{
+const G={gov:'Government IDs',money:'Money',apps:'Accounts and chats',life:'Home and travel'};
+const ST={1:'Do these first',2:'Then: email and chats',3:'Then: government records',4:'Then: money and insurance',5:'Then: everyday apps',6:'Then: home and travel'};
+const R={u:'Urgent',i:'Important',l:'Low risk'};
+const S=[
+{id:'aadhaar',n:'Aadhaar',g:'gov',st:1,r:'u',d:1,how:'Aadhaar app, or an Aadhaar centre',t:'About 15 days to update',need:'Face scan in the app, or a centre visit. Fee about ₹75.',steps:['Open the official Aadhaar app.','Choose to update your mobile number and enter the new one.','Verify with OTP and face authentication, then pay the fee.','Many services read your Aadhaar details, so do this first.'],url:'https://uidai.gov.in/'},
+{id:'bank',n:'Bank accounts',g:'money',st:1,r:'u',d:1,how:'Net banking, ATM or branch',t:'Same day to a few days',need:'Old SIM still working for the OTP. ID proof if you visit.',steps:['Look in net banking or the bank app under profile or contact details.','If it is not there, visit the branch with ID and fill the mobile update form.','Repeat for every bank account you have.']},
+{id:'upi',n:'UPI apps (GPay, PhonePe, Paytm)',g:'money',st:1,r:'u',d:1,how:'In each app',t:'About 10 minutes',need:'Bank already updated. New SIM inside the phone you pay from.',steps:['Check that your bank already shows the new number.','Put the new SIM in the phone you use for UPI.','Open each UPI app and re-register or change the number in settings.','Set your UPI PIN again if asked.']},
+{id:'google',n:'Google and Gmail',g:'apps',st:2,r:'u',d:1,how:'Online',t:'5 minutes',need:'Your Google password.',steps:['Open Google Account, then Personal info, then Phone.','Replace the old number.','Also check Security for 2-Step Verification and the recovery phone.'],url:'https://myaccount.google.com/'},
+{id:'apple',n:'Apple Account',g:'apps',st:2,r:'u',d:0,how:'Online or on iPhone settings',t:'5 minutes',need:'Your Apple Account password.',steps:['Open Settings, tap your name, then Sign-In and Security.','Add the new trusted phone number and remove the old one.'],url:'https://appleid.apple.com/'},
+{id:'whatsapp',n:'WhatsApp',g:'apps',st:2,r:'i',d:1,how:'In the app',t:'5 minutes',need:'New SIM that can receive an SMS or call.',steps:['Open Settings, then Account, then Change number.','Enter the old and new numbers.','Choose whether to tell your contacts.']},
+{id:'pan',n:'PAN and Income Tax portal',g:'gov',st:3,r:'i',d:1,how:'Online',t:'About 15 minutes',need:'Login for the income tax e-filing portal.',steps:['Log in to the income tax e-filing portal.','Open your profile and update the contact mobile.','For the PAN record itself, use the PAN correction service of Protean (NSDL) or UTIITSL.'],url:'https://www.incometax.gov.in/'},
+{id:'epfo',n:'EPFO / PF (UAN)',g:'gov',st:3,r:'i',d:0,how:'Online',t:'5 minutes',need:'UAN and password.',steps:['Log in to the EPF member portal.','Open Manage, then Contact Details, then Change Mobile No.','Enter and verify the new number with OTP.'],url:'https://unifiedportal-mem.epfindia.gov.in/'},
+{id:'digilocker',n:'DigiLocker',g:'gov',st:3,r:'i',d:0,how:'Online',t:'5 minutes',need:'DigiLocker login.',steps:['Log in and open your profile.','Update the mobile number and verify by OTP.'],url:'https://www.digilocker.gov.in/'},
+{id:'dl',n:'Driving licence',g:'gov',st:3,r:'l',d:0,how:'Online (Sarathi)',t:'10 minutes',need:'Licence number and date of birth.',steps:['Open Sarathi and choose your state.','Pick the service to update the mobile number in licence details.','Enter licence number and date of birth, then verify the new number by OTP.'],url:'https://sarathi.parivahan.gov.in/'},
+{id:'rc',n:'Vehicle RC',g:'gov',st:3,r:'l',d:0,how:'Online (Vahan)',t:'10 minutes',need:'Vehicle number and last 5 digits of the chassis number.',steps:['Open Vahan and choose Update Mobile Number.','Enter the vehicle number and last 5 chassis digits.','Enter the new number and verify by OTP.'],url:'https://vahan.parivahan.gov.in/'},
+{id:'passport',n:'Passport',g:'gov',st:3,r:'l',d:0,how:'Online profile',t:'5 minutes',need:'Passport Seva login.',steps:['Log in to Passport Seva and update the mobile in your profile.','The number in your passport file changes at your next application or renewal.'],url:'https://www.passportindia.gov.in/'},
+{id:'voter',n:'Voter ID',g:'gov',st:3,r:'l',d:0,how:'Online',t:'10 minutes',need:'EPIC number from your voter card.',steps:['Open the Voters portal or the Voter Helpline app.','Use the correction form (Form 8) to update the mobile number.'],url:'https://voters.eci.gov.in/'},
+{id:'mf',n:'Mutual funds',g:'money',st:4,r:'i',d:0,how:'Online',t:'10 minutes',need:'PAN and folio login.',steps:['Log in to MF Central or your fund app.','Update the mobile in your folio details.'],url:'https://www.mfcentral.com/'},
+{id:'demat',n:'Demat / stock broker',g:'money',st:4,r:'i',d:0,how:'Broker app',t:'1 to 3 days',need:'Broker login. May need e-sign.',steps:['Open your broker app profile.','Request a mobile number change and complete any e-sign or KYC step.']},
+{id:'insurance',n:'Insurance (life, health, car)',g:'money',st:4,r:'i',d:0,how:'Insurer app, website or call',t:'1 to 5 days',need:'Policy numbers.',steps:['Use each insurer’s app or website, or call customer care.','Update the contact number on every policy.']},
+{id:'insta',n:'Instagram and Facebook',g:'apps',st:5,r:'i',d:1,how:'In the app',t:'5 minutes',need:'Your login.',steps:['Open Accounts Centre, then Personal details, then Contact info.','Add the new number and remove the old one.']},
+{id:'shop',n:'Amazon and Flipkart',g:'apps',st:5,r:'l',d:1,how:'In the app',t:'5 minutes',need:'Your login.',steps:['Open account or profile settings and edit the mobile number.','Verify by OTP on the new number.']},
+{id:'food',n:'Swiggy and Zomato',g:'apps',st:5,r:'l',d:0,how:'In the app',t:'2 minutes',need:'Your login.',steps:['Open your profile and edit the mobile number.','Verify by OTP.']},
+{id:'gas',n:'LPG gas connection',g:'life',st:6,r:'l',d:0,how:'Gas company app or distributor',t:'1 to 3 days',need:'Consumer number from your gas book.',steps:['Use your gas company’s app or ask your distributor.','Update the number used for booking and delivery OTP.']},
+{id:'power',n:'Electricity, broadband and DTH',g:'life',st:6,r:'l',d:0,how:'Provider app or customer care',t:'A few days',need:'Account or consumer numbers.',steps:['Open each provider’s app or call customer care.','Update the registered mobile.']},
+{id:'fastag',n:'FASTag',g:'life',st:6,r:'l',d:0,how:'Issuing bank app',t:'1 to 2 days',need:'Vehicle number.',steps:['Open the app of the bank that issued your FASTag.','Update the linked mobile number.']},
+{id:'irctc',n:'IRCTC',g:'life',st:6,r:'l',d:0,how:'Online',t:'5 minutes',need:'IRCTC login.',steps:['Log in, open My Profile and update the mobile number.','Verify with OTP.'],url:'https://www.irctc.co.in/'}
+];
+}
+</script>
 </body>
 </html>
