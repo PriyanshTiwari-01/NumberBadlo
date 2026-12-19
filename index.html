@@ -171,6 +171,15 @@ const S=[
 {id:'fastag',n:'FASTag',g:'life',st:6,r:'l',d:0,how:'Issuing bank app',t:'1 to 2 days',need:'Vehicle number.',steps:['Open the app of the bank that issued your FASTag.','Update the linked mobile number.']},
 {id:'irctc',n:'IRCTC',g:'life',st:6,r:'l',d:0,how:'Online',t:'5 minutes',need:'IRCTC login.',steps:['Log in, open My Profile and update the mobile number.','Verify with OTP.'],url:'https://www.irctc.co.in/'}
 ];
+const KEY='numberbadlo.v1';
+let state={sel:S.filter(s=>s.d).map(s=>s.id),done:[],view:'plan'};
+try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(Array.isArray(p.sel))state.sel=p.sel;if(Array.isArray(p.done))state.done=p.done;if(p.view)state.view=p.view;}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const $=id=>document.getElementById(id);
+const tick='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const chosen=()=>S.filter(s=>state.sel.includes(s.id));
+const isDone=id=>state.done.includes(id);
+
 }
 </script>
 </body>
