@@ -183,12 +183,30 @@ const isDone=id=>state.done.includes(id);
 function drawGroups(){
   $('groups').innerHTML=Object.keys(G).map(g=>`<fieldset><legend>${G[g]}</legend><div class="chips">${S.filter(s=>s.g===g).map(s=>`<label class="chip"><input type="checkbox" id="pk-${s.id}" value="${s.id}" ${state.sel.includes(s.id)?'checked':''}><span>${s.n}</span></label>`).join('')}</div></fieldset>`).join('');
 }
+function drawPlan(){
+  const list=chosen();
+  if(!list.length){$('plan').innerHTML='<p class="empty">Nothing ticked yet. Go to Step 1 and tick the services you use.</p>';return;}
+  const stages=[...new Set(list.map(s=>s.st))].sort((a,b)=>a-b);
+  let html=stages.map(st=>`<div class="stage"><h3>${ST[st]}</h3><ol class="items">${list.filter(s=>s.st===st).map(s=>`<li class="it${isDone(s.id)?' done':''}" id="it-${s.id}"><button class="ck" data-id="${s.id}" aria-pressed="${isDone(s.id)}" aria-label="Mark ${s.n} as updated">${tick}</button><details><summary><span class="nm">${s.n}</span><span class="tag${s.r==='u'?' u':''}">${R[s.r]}</span><span class="tag">${s.how}</span><span class="more">Steps</span></summary><div class="body"><dl class="meta"><dt>Time</dt><dd>${s.t}</dd><dt>You need</dt><dd>${s.need}</dd></dl><ol>${s.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${s.url?`<a class="btn sm" href="${s.url}" target="_blank" rel="noopener">Open official site<span aria-hidden="true">&#8599;</span></a>`:''}</div></details></li>`).join('')}</ol></div>`).join('');
+  const all=list.every(s=>isDone(s.id));
+  html+=`<div class="stage"><h3>Last step</h3><ol class="items"><li class="it final${all?'':' '}"><div class="ck" style="cursor:default;border-style:dashed" aria-hidden="true"></div><div class="body" style="padding-top:10px"><span class="nm">Let the old SIM go</span><br>${all?'Everything is moved. Wait one week for any last OTPs to stop, then you can stop recharging the old number.':'Only after every box above is ticked. Some services send the change OTP to the old number.'}</div></li></ol></div>`;
+  $('plan').innerHTML=html;
+}
 $('groups').addEventListener('change',e=>{
   const id=e.target.value;if(!id)return;
   state.sel=e.target.checked?[...new Set([...state.sel,id])]:state.sel.filter(x=>x!==id);
   state.done=state.done.filter(x=>state.sel.includes(x));save();
 });
-drawGroups();
+$('plan').addEventListener('click',e=>{
+  const b=e.target.closest('button.ck');if(!b)return;
+  const id=b.dataset.id;
+  state.done=isDone(id)?state.done.filter(x=>x!==id):[...state.done,id];save();
+  const open=[...document.querySelectorAll('#plan details[open]')].map(x=>x.closest('li').id);
+  drawPlan();
+  open.forEach(i=>{const el=document.querySelector(`#${i} details`);if(el)el.open=true;});
+  const nb=document.querySelector(`#it-${id} .ck`);if(nb)nb.focus();
+});
+drawGroups();drawPlan();
 }
 </script>
 </body>
