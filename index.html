@@ -192,21 +192,31 @@ function drawPlan(){
   html+=`<div class="stage"><h3>Last step</h3><ol class="items"><li class="it final${all?'':' '}"><div class="ck" style="cursor:default;border-style:dashed" aria-hidden="true"></div><div class="body" style="padding-top:10px"><span class="nm">Let the old SIM go</span><br>${all?'Everything is moved. Wait one week for any last OTPs to stop, then you can stop recharging the old number.':'Only after every box above is ticked. Some services send the change OTP to the old number.'}</div></li></ol></div>`;
   $('plan').innerHTML=html;
 }
+function drawGauge(){
+  const list=chosen(),n=list.length,d=list.filter(s=>isDone(s.id)).length;
+  $('count').textContent=n&&d===n?'All moved':`${d} of ${n}`;
+  $('countLbl').textContent=n&&d===n?'safe to let the old number go':'moved to the new number';
+  const order=[...list].sort((a,b)=>(isDone(b.id)-isDone(a.id))||(a.st-b.st));
+  $('scale').innerHTML=order.map(s=>`<div class="seg${isDone(s.id)?' on':''}"></div>`).join('')+`<div class="ptr" style="left:${n?d/n*100:0}%"></div>`;
+  const nx=[...list].sort((a,b)=>a.st-b.st).find(s=>!isDone(s.id));
+  $('next').innerHTML=!n?'Start by ticking what you use.':nx?`Next up: <b></b> (${R[nx.r].toLowerCase()})`:'Every service is on your new number.';
+  if(nx)$('next').querySelector('b').textContent=nx.n;
+}
 $('groups').addEventListener('change',e=>{
   const id=e.target.value;if(!id)return;
   state.sel=e.target.checked?[...new Set([...state.sel,id])]:state.sel.filter(x=>x!==id);
-  state.done=state.done.filter(x=>state.sel.includes(x));save();
+  state.done=state.done.filter(x=>state.sel.includes(x));save();drawGauge();
 });
 $('plan').addEventListener('click',e=>{
   const b=e.target.closest('button.ck');if(!b)return;
   const id=b.dataset.id;
   state.done=isDone(id)?state.done.filter(x=>x!==id):[...state.done,id];save();
   const open=[...document.querySelectorAll('#plan details[open]')].map(x=>x.closest('li').id);
-  drawPlan();
+  drawPlan();drawGauge();
   open.forEach(i=>{const el=document.querySelector(`#${i} details`);if(el)el.open=true;});
   const nb=document.querySelector(`#it-${id} .ck`);if(nb)nb.focus();
 });
-drawGroups();drawPlan();
+drawGroups();drawPlan();drawGauge();
 }
 </script>
 </body>
