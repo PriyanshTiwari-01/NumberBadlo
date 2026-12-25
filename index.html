@@ -116,7 +116,7 @@ details[open] .more{visibility:hidden}
     <button class="tab" role="tab" id="tabPlan" aria-selected="true">2. Your plan</button>
   </div>
 
-  <section class="panel" id="viewPick">
+  <section class="panel" id="viewPick" hidden>
     <h2>Tick everything linked to your old number</h2>
     <p class="hint">The common ones are already ticked. Untick what you don't use.</p>
     <div id="groups"></div>
@@ -202,6 +202,14 @@ function drawGauge(){
   $('next').innerHTML=!n?'Start by ticking what you use.':nx?`Next up: <b></b> (${R[nx.r].toLowerCase()})`:'Every service is on your new number.';
   if(nx)$('next').querySelector('b').textContent=nx.n;
 }
+function setView(v){
+  state.view=v;save();
+  $('viewPick').hidden=v!=='pick';$('viewPlan').hidden=v!=='plan';
+  $('tabPick').setAttribute('aria-selected',v==='pick');$('tabPlan').setAttribute('aria-selected',v==='plan');
+  if(v==='plan')drawPlan();
+}
+function render(){drawGroups();drawPlan();drawGauge();setView(state.view);}
+
 $('groups').addEventListener('change',e=>{
   const id=e.target.value;if(!id)return;
   state.sel=e.target.checked?[...new Set([...state.sel,id])]:state.sel.filter(x=>x!==id);
@@ -216,7 +224,19 @@ $('plan').addEventListener('click',e=>{
   open.forEach(i=>{const el=document.querySelector(`#${i} details`);if(el)el.open=true;});
   const nb=document.querySelector(`#it-${id} .ck`);if(nb)nb.focus();
 });
-drawGroups();drawPlan();drawGauge();
+$('tabPick').onclick=()=>setView('pick');
+$('tabPlan').onclick=()=>setView('plan');
+$('goPlan').onclick=()=>{setView('plan');$('tabPlan').focus();};
+$('all').onclick=()=>{state.sel=S.map(s=>s.id);save();drawGroups();drawGauge();};
+$('none').onclick=()=>{state.sel=[];state.done=[];save();drawGroups();drawGauge();};
+$('reset').onclick=()=>{state={sel:S.filter(s=>s.d).map(s=>s.id),done:[],view:'pick'};save();render();$('toast').textContent='Started over.';};
+$('copy').onclick=()=>{
+  const list=[...chosen()].sort((a,b)=>a.st-b.st);
+  const txt='Number Badlo checklist\n'+list.map((s,i)=>`${isDone(s.id)?'[x]':'[ ]'} ${i+1}. ${s.n}`).join('\n')+'\n[ ] Last: let the old SIM go';
+  const ok=()=>{$('toast').textContent='Copied.'},no=()=>{$('toast').textContent='Copy is blocked here. Select the list and copy it by hand.'};
+  try{navigator.clipboard.writeText(txt).then(ok,no)}catch(e){no()}
+};
+render();
 }
 </script>
 </body>
